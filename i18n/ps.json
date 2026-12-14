@@ -65,5 +65,9 @@
 	"maps-validator-describe-header-description": "څرگنداوی",
 	"maps-validator-describe-required": "اړین",
 	"maps-validator-describe-empty": "تش",
-	"maps-validator-message-nodesc": "هېڅ څرگنداوی نه‌دی ورکړل شوی"
+	"maps-validator-message-nodesc": "هېڅ څرگنداوی نه‌دی ورکړل شوی",
+	"maps-config-docs-heading": "د ترتيب سرچينه",
+	"maps-config-docs-column-key": "اوڼنې",
+	"maps-config-docs-column-type": "منل شوی ارزښت",
+	"maps-config-docs-column-setting": "د LocalSettings.php معادل"
 }
