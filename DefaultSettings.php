@@ -244,9 +244,9 @@ return [
 
 	// Custom named tile layers that can be used as base layers or overlays, in addition to the
 	// stock leaflet-providers layers listed above. The name of each definition becomes a valid
-	// value for the layers and overlays parameters. Only the definitions actually used by a map
-	// are sent to the browser. The same layers can be defined on-wiki via the MediaWiki:Maps
-	// config page (see egMapsEnableInWikiConfig).
+	// value for the layers, overlays and inactiveoverlays parameters. Only the definitions
+	// actually used by a map are sent to the browser. The same layers can be defined on-wiki via
+	// the MediaWiki:Maps config page (see egMapsEnableInWikiConfig).
 	//
 	// Each definition has a required 'url' plus optional 'options' and 'wms' entries:
 	//   - 'url' must be an http(s) URL. XYZ tile templates ({z}, {x}, {y}, {s}) and, for WMS, the

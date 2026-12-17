@@ -126,6 +126,7 @@
 	"maps-leaflet-par-defzoom": "{{maps-par|leaflet|defzoom}}",
 	"maps-leaflet-par-layers": "{{maps-par|leaflet|layers}}",
 	"maps-leaflet-par-overlaylayers": "{{maps-par|leaflet|overlays}}",
+	"maps-leaflet-par-inactiveoverlays": "{{maps-par|leaflet|inactiveoverlays}}",
 	"maps-leaflet-par-maxclusterradius": "{{maps-par|leaflet|maxclusterradius}}",
 	"maps-leaflet-par-clusterspiderfy": "{{maps-par|leaflet|clusterspiderfy}}",
 	"maps_click_to_activate": "This is an informatory message.",

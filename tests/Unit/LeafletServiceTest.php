@@ -50,15 +50,47 @@ class LeafletServiceTest extends TestCase {
 		$this->assertSame( [], $result );
 	}
 
-	public function testNonWhitelistedOverlaysAreRemoved() {
+	/**
+	 * @dataProvider overlayParameterProvider
+	 */
+	public function testNonWhitelistedOverlaysAreRemoved( string $overlayParameter ) {
 		$mapData = $this->newLeafletMapData( [
-			'overlays' => [ 'OpenSeaMap', '<img src=x onerror="alert(1)">', 'OpenRailwayMap' ]
+			$overlayParameter => [ 'OpenSeaMap', '<img src=x onerror="alert(1)">', 'OpenRailwayMap' ]
 		] );
 
 		$this->assertSame(
 			[ 'OpenSeaMap', 'OpenRailwayMap' ],
+			$mapData->getParameters()[$overlayParameter]
+		);
+	}
+
+	public function overlayParameterProvider(): array {
+		return [
+			'overlays' => [ 'overlays' ],
+			'inactive overlays' => [ 'inactiveoverlays' ],
+		];
+	}
+
+	public function testOverlayListedAsInactiveIsNotSwitchedOn() {
+		$mapData = $this->newMapDataWithOverlayInBothLists();
+
+		$this->assertSame(
+			[ 'OpenSeaMap', 'OpenWeatherMap.Clouds' ],
 			$mapData->getParameters()['overlays']
 		);
+	}
+
+	public function testOverlayListedInBothListsIsStillOffered() {
+		$mapData = $this->newMapDataWithOverlayInBothLists();
+
+		$this->assertSame( [ 'OpenRailwayMap' ], $mapData->getParameters()['inactiveoverlays'] );
+	}
+
+	private function newMapDataWithOverlayInBothLists(): MapData {
+		return $this->newLeafletMapData( [
+			'overlays' => [ 'OpenSeaMap', 'OpenRailwayMap', 'OpenWeatherMap.Clouds' ],
+			'inactiveoverlays' => [ 'OpenRailwayMap' ],
+		] );
 	}
 
 	public function testNonWhitelistedLayersAreRemoved() {
@@ -131,9 +163,12 @@ class LeafletServiceTest extends TestCase {
 		);
 	}
 
-	public function testDefinitionUsedAsOverlayIsSerializedIntoMapData() {
+	/**
+	 * @dataProvider overlayParameterProvider
+	 */
+	public function testDefinitionUsedAsOverlayIsSerializedIntoMapData( string $overlayParameter ) {
 		$mapData = $this->newLeafletMapData(
-			[ 'overlays' => [ 'OpenSeaMap', 'Historic' ] ],
+			[ $overlayParameter => [ 'OpenSeaMap', 'Historic' ] ],
 			[ 'Historic' => [ 'url' => 'https://tiles.example/{z}/{x}/{y}.png' ] ]
 		);
 
@@ -240,6 +275,7 @@ class LeafletServiceTest extends TestCase {
 				'image layers' => [],
 				'layers' => [],
 				'overlays' => [],
+				'inactiveoverlays' => [],
 			],
 			$overrides
 		);
@@ -272,7 +308,11 @@ class LeafletServiceTest extends TestCase {
 					'egMapsLeafletLayers' => [ 'OpenStreetMap' ],
 					'egMapsLeafletOverlayLayers' => [],
 					'egMapsLeafletAvailableLayers' => [ 'OpenStreetMap' => true, 'OpenTopoMap' => true ],
-					'egMapsLeafletAvailableOverlayLayers' => [ 'OpenSeaMap' => true, 'OpenRailwayMap' => true ],
+					'egMapsLeafletAvailableOverlayLayers' => [
+						'OpenSeaMap' => true,
+						'OpenRailwayMap' => true,
+						'OpenWeatherMap.Clouds' => true,
+					],
 					'egMapsLeafletZoom' => 14,
 					'egMapsResizableByDefault' => false,
 				],

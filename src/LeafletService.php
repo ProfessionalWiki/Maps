@@ -94,13 +94,23 @@ class LeafletService implements MappingService {
 			'message' => 'maps-leaflet-par-image-layers',
 		];
 
+		$overlayNames = $this->availableLayerNames( $this->availableOverlays() );
+
 		$params['overlays'] = [
 			'aliases' => [ 'overlaylayers' ],
 			'type' => ParameterTypes::STRING,
 			'islist' => true,
-			'values' => $this->availableLayerNames( $this->availableOverlays() ),
+			'values' => $overlayNames,
 			'default' => $this->config->get( 'egMapsLeafletOverlayLayers' ),
 			'message' => 'maps-leaflet-par-overlaylayers',
+		];
+
+		$params['inactiveoverlays'] = [
+			'type' => ParameterTypes::STRING,
+			'islist' => true,
+			'values' => $overlayNames,
+			'default' => [],
+			'message' => 'maps-leaflet-par-inactiveoverlays',
 		];
 
 		$params['resizable'] = [
@@ -180,7 +190,7 @@ class LeafletService implements MappingService {
 
 	/**
 	 * The enabled stock layer names plus the names of the custom layer definitions, which are
-	 * valid values for both the layers and overlays parameters.
+	 * valid values for the layers, overlays and inactiveoverlays parameters.
 	 *
 	 * @param array<string, bool> $availableStockLayers
 	 * @return string[]
@@ -291,9 +301,15 @@ class LeafletService implements MappingService {
 
 		$params['imageLayers'] = $this->getJsImageLayers( $params['image layers'] );
 
+		$availableOverlays = $this->availableWithDefinitions( $this->availableOverlays() );
+
+		$params['inactiveoverlays'] = $this->filterToAvailable( $params['inactiveoverlays'], $availableOverlays );
+
+		// An overlay in both lists starts switched off, so that a map can switch off an overlay
+		// the wiki shows by default.
 		$params['overlays'] = $this->filterToAvailable(
-			$params['overlays'],
-			$this->availableWithDefinitions( $this->availableOverlays() )
+			array_diff( $params['overlays'], $params['inactiveoverlays'] ),
+			$availableOverlays
 		);
 		$params['layers'] = $this->filterToAvailable(
 			$params['layers'],
@@ -354,7 +370,7 @@ class LeafletService implements MappingService {
 	 */
 	private function addUsedLayerDefinitions( array $params ): array {
 		$usedDefinitions = $this->getLayerDefinitions()->getDefinitions(
-			array_merge( $params['layers'], $params['overlays'] )
+			array_merge( $params['layers'], $params['overlays'], $params['inactiveoverlays'] )
 		);
 
 		if ( $usedDefinitions !== [] ) {

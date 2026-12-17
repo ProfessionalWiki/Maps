@@ -141,6 +141,13 @@ class LeafletTest extends TestCase {
 		$this->assertStringNotContainsString( 'layerDefinitions', $html );
 	}
 
+	public function testInactiveOverlaysAreInTheMapData() {
+		$this->assertStringContainsData(
+			'"inactiveoverlays":["OpenSeaMap"]',
+			$this->parse( '{{#leaflet:inactiveoverlays=OpenSeaMap}}' )
+		);
+	}
+
 	private function createTwoGeoJsonPages(): void {
 		PageCreator::instance()->createGeoJsonPage( 'FirstSource', self::FIRST_FEATURE );
 		PageCreator::instance()->createGeoJsonPage( 'SecondSource', self::SECOND_FEATURE );
