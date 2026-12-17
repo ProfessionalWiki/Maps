@@ -3,6 +3,12 @@ different releases and which versions of PHP and MediaWiki they support, see the
 [platform compatibility tables](INSTALL.md#platform-compatibility-and-release-status).
 
 
+## Maps 15.2.0
+
+Not yet released
+
+* Added the `inactiveoverlays` parameter to Leaflet maps, for overlays that start unchecked in the layer selector
+
 ## Maps 15.1.0
 
 Released on November 4th, 2026.

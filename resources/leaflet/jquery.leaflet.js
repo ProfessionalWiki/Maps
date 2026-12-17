@@ -56,6 +56,9 @@
 	$.fn.leafletmaps = function ( options ) {
 		let _this = this;
 		options.geojson = geoJsonSources(options.geojson);
+		// Map data from before the inactiveoverlays parameter existed lacks it, and still reaches this
+		// code from the parser cache after an upgrade.
+		options.inactiveoverlays = options.inactiveoverlays || [];
 		_this.options = options; // needed by LeafletAjax.js
 
 		this.setup = function() {
@@ -326,15 +329,22 @@
 			let overlays = {};
 
 			$.each(options.overlays, function(index, overlayName) {
-				let definition = _this.getLayerDefinition(overlayName);
-				let overlay = definition !== null
-					? _this.newLayerFromDefinition(definition)
-					: new L.tileLayer.provider(overlayName);
+				overlays[mw.html.escape(overlayName)] = _this.newOverlay(overlayName).addTo(_this.map);
+			});
 
-				overlays[mw.html.escape(overlayName)] = overlay.addTo(_this.map);
+			$.each(options.inactiveoverlays, function(index, overlayName) {
+				overlays[mw.html.escape(overlayName)] = _this.newOverlay(overlayName);
 			});
 
 			return overlays;
+		};
+
+		this.newOverlay = function(overlayName) {
+			let definition = _this.getLayerDefinition(overlayName);
+
+			return definition !== null
+				? _this.newLayerFromDefinition(definition)
+				: new L.tileLayer.provider(overlayName);
 		};
 
 		this.addLayersAndOverlays = function() {
@@ -343,7 +353,7 @@
 
 			let overlays = this.addOverlays();
 
-			if (layers.size > 1 || options.overlays.length > 0) {
+			if (layers.size > 1 || Object.keys(overlays).length > 0) {
 				let baseLayers = {};
 				layers.forEach(function(layerObject, layerName) {
 					baseLayers[mw.html.escape(layerName)] = layerObject;

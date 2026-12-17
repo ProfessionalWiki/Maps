@@ -14,6 +14,7 @@
 			layers: [ 'OpenStreetMap' ],
 			imageLayers: [],
 			overlays: [],
+			inactiveoverlays: [],
 			zoom: false,
 			defzoom: 14,
 			centre: false,
@@ -81,6 +82,23 @@
 		}
 
 		return captured;
+	}
+
+	// What a reader sees in the layer selector of a map with these options: the label of each
+	// overlay, followed by "(on)" or "(off)" for its checkbox.
+	function overlaySelectorEntries( options ) {
+		var $div = $( '<div>' ).css( { width: '400px', height: '300px' } ).appendTo( '#qunit-fixture' );
+		var jqueryMap = createTestMap( $div, options );
+
+		try {
+			jqueryMap.addLayersAndOverlays();
+
+			return $div.find( '.leaflet-control-layers-overlays label' ).map( function () {
+				return $( this ).text().trim() + ( $( this ).find( 'input' ).prop( 'checked' ) ? ' (on)' : ' (off)' );
+			} ).get();
+		} finally {
+			jqueryMap.map.remove();
+		}
 	}
 
 	function newPointCollection( title ) {
@@ -220,6 +238,54 @@
 			[ '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;' ],
 			'Overlay name is HTML-escaped before being used as a layer-control label'
 		);
+	} );
+
+	QUnit.test( 'a map with one base layer offers its inactive overlay in the layer selector, switched off', function ( assert ) {
+		var options = makeDefaultOptions( {
+			inactiveoverlays: [ 'OpenRailwayMap' ]
+		} );
+
+		assert.deepEqual( overlaySelectorEntries( options ), [ 'OpenRailwayMap (off)' ] );
+	} );
+
+	QUnit.test( 'overlays start switched on and inactive overlays switched off', function ( assert ) {
+		var options = makeDefaultOptions( {
+			overlays: [ 'OpenSeaMap' ],
+			inactiveoverlays: [ 'OpenRailwayMap' ]
+		} );
+
+		assert.deepEqual( overlaySelectorEntries( options ).sort(), [ 'OpenRailwayMap (off)', 'OpenSeaMap (on)' ] );
+	} );
+
+	QUnit.test( 'an inactive custom overlay is offered in the layer selector', function ( assert ) {
+		var options = makeDefaultOptions( {
+			inactiveoverlays: [ 'HistoricOverlay' ],
+			layerDefinitions: {
+				HistoricOverlay: { url: 'https://tiles.example/{z}/{x}/{y}.png', options: {}, wms: false }
+			}
+		} );
+
+		assert.deepEqual( overlaySelectorEntries( options ), [ 'HistoricOverlay (off)' ] );
+	} );
+
+	QUnit.test( 'the markup in an inactive overlay name shows as text in the layer selector', function ( assert ) {
+		var options = makeDefaultOptions( {
+			inactiveoverlays: [ '<b>Bold</b>' ],
+			layerDefinitions: {
+				'<b>Bold</b>': { url: 'https://tiles.example/{z}/{x}/{y}.png', options: {}, wms: false }
+			}
+		} );
+
+		assert.deepEqual( overlaySelectorEntries( options ), [ '<b>Bold</b> (off)' ] );
+	} );
+
+	QUnit.test( 'cached map data without inactive overlays still offers its overlays', function ( assert ) {
+		var options = makeDefaultOptions( {
+			overlays: [ 'OpenSeaMap' ]
+		} );
+		delete options.inactiveoverlays;
+
+		assert.deepEqual( overlaySelectorEntries( options ), [ 'OpenSeaMap (on)' ] );
 	} );
 
 	QUnit.test( 'addLayersAndOverlays HTML-escapes base layer names used as layer-control labels', function ( assert ) {
