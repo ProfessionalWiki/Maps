@@ -261,7 +261,7 @@
 
 	"maps-validator-fatal-error": "Fatal error: $1",
 	"maps-validator-describe-header-parameter": "Parameter",
-	"maps-validator-describe-header-type": "Aliases",
+	"maps-validator-describe-header-type": "Type",
 	"maps-validator-describe-header-default": "Default",
 	"maps-validator-describe-header-description": "Description",
 	"maps-validator-describe-required": "required",
