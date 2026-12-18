@@ -65,38 +65,47 @@ class MapsSetup {
 	private function registerParameterTypes() {
 		$GLOBALS['wgParamDefinitions']['coordinate'] = [
 			'string-parser' => LatLongParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['mapslocation'] = [
 			'string-parser' => LocationParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['mapsline'] = [
 			'string-parser' => LineParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['mapscircle'] = [
 			'string-parser' => CircleParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['mapsrectangle'] = [
 			'string-parser' => RectangleParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['mapspolygon'] = [
 			'string-parser' => PolygonParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['distance'] = [
 			'string-parser' => DistanceParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['wmsoverlay'] = [
 			'string-parser' => WmsOverlayParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 
 		$GLOBALS['wgParamDefinitions']['mapsimageoverlay'] = [
 			'string-parser' => ImageOverlayParser::class,
+			'definition' => MapsParamDefinition::class,
 		];
 	}
 

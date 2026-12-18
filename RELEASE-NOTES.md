@@ -8,6 +8,8 @@ different releases and which versions of PHP and MediaWiki they support, see the
 Not yet released
 
 * Added the `inactiveoverlays` parameter to Leaflet maps, for overlays that start unchecked in the layer selector
+* Fixed `#smwdoc` tables showing message keys such as `⧼validator-type-mapsline-list⧽` for the parameter types Maps adds
+* Fixed `#mapsdoc` tables heading their type column "Aliases" in English
 
 ## Maps 15.1.0
 
