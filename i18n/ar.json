@@ -4,6 +4,7 @@
 			"Imksa",
 			"Macofe",
 			"Meno25",
+			"Micharalo",
 			"Mohammed Qays",
 			"ديفيد"
 		]
@@ -254,5 +255,6 @@
 	"maps-validator-describe-header-description": "الوصف",
 	"maps-validator-describe-required": "مطلوب",
 	"maps-validator-describe-empty": "فارغ",
-	"maps-validator-message-nodesc": "لا وصف تم توفيره"
+	"maps-validator-message-nodesc": "لا وصف تم توفيره",
+	"maps-config-type-string": "نص"
 }

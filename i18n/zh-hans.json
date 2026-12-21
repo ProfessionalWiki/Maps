@@ -137,6 +137,7 @@
 	"maps-leaflet-par-image-layers": "图像基础图层。默认显示的第一个图层。当指定任何图像时，会用于取代常规地图图层。",
 	"maps-leaflet-par-layers-dark": "深色模式激活时图层选择器内可选择的图层。地图加载时会显示排在首位的图层。",
 	"maps-leaflet-par-overlaylayers": "地图加载时会显示的覆盖图层。",
+	"maps-leaflet-par-inactiveoverlays": "图层选择器内可选择，但地图加载时不会显示的覆盖图层。",
 	"maps-leaflet-par-maxclusterradius": "从中心标记开始覆盖的标记整合最大半径（像素）。",
 	"maps-leaflet-par-clusterspiderfy": "当您在最低缩放级别单击整合标记时，我们会把它放大，以便您看到其中所有标记。",
 	"maps-leaflet-par-clicktarget": "当您单击地图后，会前往该URL。%lat%会替换为纬度，%long%会替换为经度",

@@ -156,6 +156,7 @@
 	"semanticmaps-kml-pagelinktext": "متن برای استفاده پیوندها به صفحه، که در آن توسط عنوان صفحه $1 جایگزین خواهد شد",
 	"semanticmaps-shapes-improperformat": "شکل‌بندی نادرست $1. لطفاً مستندات را برای شکل‌بندی مشاهده کنید",
 	"semanticmaps-shapes-missingshape": "هیچ شکلی برای$1 پیدا نشد. لطفاً مستندات  را برای شکل‌های دردسترس مشاهده کنید",
+	"maps-json-editor-toolbar-cancel-text": "لغو",
 	"maps-validator-type-string": "متن",
 	"maps-validator-type-integer": "عدد صحیح",
 	"maps-validator-type-float": "شماره",

@@ -111,6 +111,7 @@
 	"maps-leaflet-par-image-layers": "Lakabyada salka ah ee sawirka. Lakabka ugu horreeya ayaa loo soo bandhigi doonaa si caadi ah. Haddii sawirro la cayimo, waxaa loo adeegsan doonaa halkii laga isticmaali lahaa lakabyada khariidadda caadiga ah.",
 	"maps-leaflet-par-layers-dark": "Lakabyada laga heli doono xulaha lakabyada marka habka mugdiga ah la hawlgeliyo. Lakabka ugu horreeya ayaa la soo bandhigi doonaa marka khariidadda soo degto.",
 	"maps-leaflet-par-overlaylayers": "Lakabyada dul saarka ee la soo bandhigi doono marka khariidaddu soo degto.",
+	"maps-leaflet-par-inactiveoverlays": "Lakabyada dul saaran ee laga heli doono xulaha lakabyada, balse aan la soo bandhigi doonin marka khariidaddu furanto.",
 	"maps-leaflet-par-maxclusterradius": "Gacan qabsiga ugu badan ee kooxdu ka dabooli doonto calaamadda dhexe (oo lagu cabbirayo pixels).",
 	"maps-leaflet-par-clusterspiderfy": "Marka aad gujiso koox ku jirta heerka ugu hooseeya ee soo dhoweynta, waxaan u kala furfurnaa si aad u arki karto dhammaan calaamadihiisa.",
 	"maps-leaflet-par-clicktarget": "Marka aad gujiso khariidadda waxaa laguu diri doonaa URL-kan. %lat% waxaa lagu beddeli doonaa loolka, halka %long% lagu beddeli doono dhigaha.",
